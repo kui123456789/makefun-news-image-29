@@ -119,7 +119,13 @@ def talks(draw, ox, oy):
 def race_car(draw, ox, oy):
     # Flat Formula 1 car in profile, checkered flag behind it.
     draw.rounded_rectangle([ox, oy, ox + 190, oy + 130], radius=10, fill=SKY)
+    # Speed lines trailing behind the car.
+    for lx, ly, ln in ((8, 44, 22), (4, 58, 30), (10, 72, 18)):
+        draw.line([ox + lx, oy + ly, ox + lx + ln, oy + ly],
+                  fill=(255, 255, 255), width=3)
+    # Checkered flag on its pole, gold ball on top.
     draw.line([ox + 158, oy + 18, ox + 158, oy + 78], fill=(60, 60, 60), width=4)
+    draw.ellipse([ox + 154, oy + 12, ox + 162, oy + 20], fill=(232, 184, 75))
     for r in range(2):
         for c in range(3):
             x0 = ox + 158 + c * 11
@@ -128,18 +134,30 @@ def race_car(draw, ox, oy):
                 draw.rectangle([x0, y0, x0 + 11, y0 + 11], fill=(30, 30, 30))
             else:
                 draw.rectangle([x0, y0, x0 + 11, y0 + 11], fill=(255, 255, 255))
+    # Soft ground shadow under the car.
+    draw.ellipse([ox + 22, oy + 116, ox + 172, oy + 126], fill=(160, 190, 205))
+    draw.line([ox + 8, oy + 122, ox + 182, oy + 122], fill=(90, 90, 90), width=3)
     draw.polygon([(ox + 20, oy + 96), (ox + 34, oy + 66), (ox + 96, oy + 58),
                   (ox + 128, oy + 70), (ox + 166, oy + 78), (ox + 172, oy + 96)],
                  fill=(200, 30, 30))
     draw.polygon([(ox + 96, oy + 58), (ox + 108, oy + 40), (ox + 128, oy + 44),
                   (ox + 128, oy + 70)], fill=(160, 20, 20))
+    # Front wing with a lower flap.
     draw.polygon([(ox + 166, oy + 78), (ox + 172, oy + 60), (ox + 182, oy + 60),
                   (ox + 182, oy + 78)], fill=(30, 30, 30))
+    draw.rectangle([ox + 168, oy + 84, ox + 186, oy + 90], fill=(30, 30, 30))
+    # Driver helmet in the cockpit, dark visor.
+    draw.ellipse([ox + 100, oy + 42, ox + 122, oy + 62], fill=(255, 255, 255),
+                 outline=(40, 40, 40), width=2)
+    draw.rectangle([ox + 108, oy + 50, ox + 122, oy + 56], fill=(20, 36, 62))
+    # Gold number roundel "63" (pole-sitter Russell) on the sidepod.
+    draw.ellipse([ox + 70, oy + 70, ox + 94, oy + 94], fill=(232, 184, 75),
+                 outline=(255, 255, 255), width=2)
+    draw.text((ox + 76, oy + 74), "63", font=font(BOLD, 13), fill=(20, 36, 62))
     draw.ellipse([ox + 34, oy + 88, ox + 66, oy + 120], fill=(25, 25, 25))
     draw.ellipse([ox + 44, oy + 98, ox + 56, oy + 110], fill=(190, 190, 190))
     draw.ellipse([ox + 128, oy + 88, ox + 160, oy + 120], fill=(25, 25, 25))
     draw.ellipse([ox + 138, oy + 98, ox + 150, oy + 110], fill=(190, 190, 190))
-    draw.line([ox + 8, oy + 122, ox + 182, oy + 122], fill=(90, 90, 90), width=3)
 
 
 def baseball(draw, ox, oy):
@@ -230,18 +248,19 @@ def build(path):
         pill(d, tx, y + 10, story["tag"], story["color"])
         d.text((tx, y + 38), story["head"], font=head_f, fill=NAVY)
         lines = wrap(d, story["body"], body_f, W - tx - 24)
-        ly = y + 74
+        ly = y + 76
         for line in lines[:2]:
             d.text((tx, ly), line, font=body_f, fill=INK)
-            ly += 27
+            ly += 28
         y += 150
 
     foot_f = font(REG, 14)
+    d.line([16, 898, W - 16, 898], fill=GOLD, width=2)
     fy = 908
     for line in FOOTER:
         for part in wrap(d, line, foot_f, W - 32):
-            d.text((16, fy), part, font=foot_f, fill=GREY)
-            fy += 19
+            d.text((16, fy), part, font=foot_f, fill=(70, 74, 82))
+            fy += 20
 
     img.save(path, "PNG", optimize=True)
 
